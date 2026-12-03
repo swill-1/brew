@@ -1,4 +1,7 @@
-const V='brew-v1',CORE=['./','index.html'];
+const V='brew-v2',CORE=['./','index.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(h=>{const n=fetch(e.request).then(r=>{if(r&&(r.ok||r.type==='opaque'))caches.open(V).then(c=>c.put(e.request,r.clone()));return r}).catch(()=>h);return h||n}))});
+self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET')return;
+ const net=()=>fetch(q).then(r=>{if(r&&(r.ok||r.type==='opaque'))caches.open(V).then(c=>c.put(q,r.clone()));return r});
+ if(q.mode==='navigate'){e.respondWith(net().catch(()=>caches.match(q).then(h=>h||caches.match('index.html'))));return}
+ e.respondWith(caches.match(q).then(h=>h||net().catch(()=>h)))});
