@@ -2,25 +2,28 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#eef2ef" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111716" media="(prefers-color-scheme: dark)"><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-title" content="Brew">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="apple-touch-icon.png?v=3">
 <title>Brew</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2ef;--card:#fff;--ink:#17211e;--mute:#5d6b66;--line:#d3dcd7;--acc:#b3261e;--onacc:#fff;--ok:#2f6b4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+:root{--bg:#eef2ef;--card:#fff;--ink:#17211e;--mute:#5d6b66;--line:#d3dcd7;--acc:#b3261e;--onacc:#fff;--ok:#2f6b4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111716;--card:#1a2321;--ink:#e8eeea;--mute:#93a39c;--line:#2c3a36;--acc:#ff6b5e;--onacc:#1a0907;--ok:#7fd1a8;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#111716;--card:#1a2321;--ink:#e8eeea;--mute:#93a39c;--line:#2c3a36;--acc:#ff6b5e;--onacc:#1a0907;--ok:#7fd1a8;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{height:100%;-webkit-text-size-adjust:100%}
-button,select,.dose{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button,select,.dose,.pass{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%278%27%3E%3Cpath d=%27M1 1l6 6 6-6%27 fill=%27none%27 stroke=%27%23888%27 stroke-width=%272%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+[hidden]{display:none!important}
 .bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar .in{max-width:520px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px}
+.bar .in{max-width:520px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;min-height:61px}
 .bar .t{flex:1;min-width:0;display:flex;flex-direction:column}
 .bar b{font-size:18px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar span.s{color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none}
 .pill{flex:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;color:var(--mute);background:var(--card)}
 .pill.saved{color:var(--ok);border-color:var(--ok)}
 .pill.edited,.pill.draft{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
-main{max-width:520px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+main{max-width:520px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right)) 110px max(16px,env(safe-area-inset-left))}
 h2{font-size:15px;font-weight:600;color:var(--mute);margin:22px 0 8px}
 .rc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 16px 16px;margin-top:14px}
 select,input[type=text],textarea{width:100%;border:1px solid var(--line);background-color:var(--card);color:var(--ink);border-radius:12px;padding:13px 12px;font:inherit}
@@ -34,8 +37,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:13px 10px;font:inherit;font-weight:600;cursor:pointer}
 .btn.p{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .btn[disabled]{opacity:.55;cursor:default}
+.btn.sm{padding:9px 14px;font-weight:600}
 .link{border:0;background:none;color:var(--mute);font:inherit;text-decoration:underline;cursor:pointer;padding:10px 0 0}
-.msg{min-height:20px;margin-top:10px;font-size:14px;color:var(--ok);font-weight:600}
+.photo{display:flex;align-items:center;gap:12px;margin-top:12px}
+.photo img{width:56px;height:56px;border-radius:12px;object-fit:cover}
 .dose{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
 .dose button{width:52px;height:52px;border:0;background:none;color:var(--ink);font-size:24px;cursor:pointer}
 .dose output{min-width:90px;text-align:center;font-size:24px;font-weight:600}
@@ -56,41 +61,56 @@ li time{font-weight:600;font-variant-numeric:tabular-nums}
 .warn{color:var(--acc);font-weight:600;margin-top:10px}
 .fb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .fb button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 6px;font:inherit;cursor:pointer}
+.cg{display:flex;align-items:center;gap:10px;margin-top:24px}
+.cg b{flex:1;min-width:0;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cg small{color:var(--mute)}
+.cg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.cg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pass{position:relative;border-radius:22px;overflow:hidden;background:var(--pc,#3b3a36);color:#fff;margin-top:12px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.pass .ph{height:156px;background:var(--pc) center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center}
+.pass .ph.no{background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.2),transparent 60%),var(--pc)}
+.pass .ph.no span{font-size:14px;opacity:.75}
+.pass .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.0) 45%,var(--pc) 100%)}
+.pass .now{position:absolute;top:12px;left:12px;background:#fff;color:#17211e;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;z-index:2}
+.pass .pbtn{position:absolute;top:10px;right:10px;display:flex;gap:8px;align-items:center;z-index:2}
+.pass .pbtn button{min-width:36px;height:36px;border-radius:999px;border:0;background:rgba(0,0,0,.5);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-size:14px;font-weight:600;padding:0 9px}
+.pass .pbtn button.arm{background:var(--acc);color:var(--onacc);padding:0 14px}
+.pass .pbtn input{width:26px;height:26px;accent-color:var(--acc);margin:5px}
+.pass svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pass .pb{padding:0 16px 16px;margin-top:-30px;position:relative;z-index:1}
+.pass .pn{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.pass .pl{opacity:.88;margin-top:2px}
+.pass .ps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px;margin-top:14px}
+.pass .ps span{display:block;font-size:12px;opacity:.72}
+.pass .ps b{font-weight:600;font-size:16px}
+.pass .pnote{font-size:14px;opacity:.88;margin-top:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .grp{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden}
-.gh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
-.gh b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gh small{color:var(--mute)}
-.gh button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
-.gh button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.rr{display:flex;align-items:stretch;border-top:1px solid var(--line)}
-.rr:first-of-type{border-top:0}
-.rr.on{box-shadow:inset 4px 0 0 var(--acc)}
-.rr .open{flex:1;min-width:0;text-align:left;border:0;background:none;color:var(--ink);font:inherit;padding:12px 14px;cursor:pointer}
-.rr .open strong{display:block;font-weight:600}
-.rr .open em{font-style:normal;color:var(--acc);font-size:13px;font-weight:600;margin-left:6px}
-.rr .open span{display:block;color:var(--mute);font-size:14px}
-.rr .open i{display:block;font-style:normal;color:var(--ink);font-size:14px;margin-top:4px}
-.rr .ra{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:6px 10px 6px 0}
-.rr .ra button{border:0;background:none;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;padding:6px}
-.rr .ra button.arm{color:var(--acc);font-weight:600}
-.rr .ra input{width:24px;height:24px;accent-color:var(--acc);margin:6px}
 .cmp{width:100%;border-collapse:collapse;font-size:14px}
 .cmp th,.cmp td{padding:8px 10px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
 .cmp th{font-weight:600;color:var(--mute);width:28%}
 .cmp thead th{color:var(--ink);border-top:0}
 .cmp tr.d td{font-weight:600;color:var(--acc)}
-.cmphint{padding:10px 14px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-.empty{color:var(--mute);padding:6px 0}
+.cmphint{padding:12px 14px;color:var(--mute);font-size:14px}
+.empty{color:var(--mute);padding:18px 0}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-size:12px;font-weight:600;padding:9px 0 7px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.tabs button[aria-current=page]{color:var(--ink)}
+.tabs svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs i{font-style:normal;background:var(--acc);color:var(--onacc);border-radius:999px;font-size:11px;padding:0 6px;margin-left:4px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:30;max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style></head><body>
-<header class="bar"><div class="in"><div class="t"><b id="bt"></b><span class="s" id="bs"></span></div><span class="pill" id="pill"></span></div></header>
-<main>
+<header class="bar"><div class="in"><img class="th" id="bth" alt="" hidden><div class="t"><b id="bt"></b><span class="s" id="bs"></span></div><span class="pill" id="pill"></span></div></header>
+
+<main id="v-build">
 <section class="rc">
 <h2>Coffee</h2>
 <input type="text" id="coffee" list="coffees" autocapitalize="words" autocomplete="off" enterkeyhint="next" placeholder="Bag name, e.g. Moonwake Ethiopia"><datalist id="coffees"></datalist>
+<div class="photo"><img id="pimg" alt="" hidden><button class="btn sm" id="pbtn">Add bag photo</button></div>
 <h2>Recipe name</h2>
 <input type="text" id="label" autocapitalize="sentences" autocomplete="off" enterkeyhint="done" placeholder="e.g. Sweeter, finer grind">
 <div class="row2"><button class="btn p" id="save"></button><button class="btn" id="saveas">Save as new recipe</button></div>
-<div class="msg" id="msg" role="status"></div>
 <button class="link" id="fresh">Start a new coffee</button>
 </section>
 
@@ -117,10 +137,16 @@ li time{font-weight:600;font-variant-numeric:tabular-nums}
 
 <h2>Notes for this recipe</h2>
 <textarea id="notes" placeholder="Taste, what you changed, what to try next"></textarea>
-
-<h2>Saved recipes</h2>
-<div id="lib"></div>
 </main>
+
+<main id="v-cards" hidden><div id="lib"></div></main>
+
+<nav class="tabs" aria-label="Pages">
+<button id="tb-build" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Build</button>
+<button id="tb-cards"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M6 3h12"/></svg><span>Cards<i id="cnt" hidden></i></span></button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
 const ROAST=[['light','Light'],['medium','Medium'],['dark','Dark']];
 const PROC=[['washed','Washed'],['honey','Honey'],['natural','Natural'],['ferment','Co-ferment / anaerobic']];
@@ -138,13 +164,16 @@ $('dil').onchange=e=>{S.ratio=+e.target.value;render()};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const DEF=()=>({roast:'light',proc:'washed',dose:15,brewer:'aero',grinder:'xu',ratio:0,tww:false,off:{}});
 const clone=o=>JSON.parse(JSON.stringify(o));
-let S=DEF(),D={coffee:'',label:'',notes:'',id:null},R=[],CMP={key:null,ids:[]},PEND=null,msgT=null;
+let S=DEF(),D={coffee:'',label:'',notes:'',id:null},R=[],P={},VIEW='build',CMP={key:null,ids:[]},PEND=null,toastT=null;
 try{const d=JSON.parse(localStorage.getItem('brew')||'{}');
  if(d.S)S=Object.assign(S,d.S);if(d.D)D=Object.assign(D,d.D);
  if(Array.isArray(d.R))R=d.R;
  else if(Array.isArray(d.bags))R=d.bags.map(b=>({id:uid(),coffee:b.name,label:'Recipe 1',s:Object.assign(DEF(),b.s),notes:'',ts:Date.now()}));
- if(D.id&&!R.some(r=>r.id===D.id))D.id=null}catch(e){}
+ if(D.id&&!R.some(r=>r.id===D.id))D.id=null;
+ P=JSON.parse(localStorage.getItem('brewp')||'{}');if(localStorage.getItem('brewv')==='cards')VIEW='cards'}catch(e){}
 const persist=()=>{try{localStorage.setItem('brew',JSON.stringify({S,D,R}))}catch(e){}};
+const saveP=()=>{try{localStorage.setItem('brewp',JSON.stringify(P));return true}catch(e){return false}};
+const pk=c=>String(c||'').trim().toLowerCase();
 
 const snap=s=>JSON.stringify([s.roast,s.proc,s.dose,s.brewer,s.grinder,s.ratio||0,!!s.tww,Object.keys(s.off||{}).sort().map(k=>[k,Math.round(s.off[k]*100)/100]).filter(x=>x[1]!==0)]);
 const fpNow=()=>JSON.stringify([snap(S),D.coffee.trim(),D.label.trim(),D.notes.trim()]);
@@ -171,13 +200,17 @@ function desc(m){return m<450?'Fine, like table salt':m<700?'Medium-fine, like s
 const rname=(arr,v)=>(arr.find(x=>x[0]===v)||[0,v])[1];
 const ratioOf=st=>st.ratio||BR[st.brewer].r;
 const tempF=st=>Math.round(calc(st).c*9/5+32);
-function summary(st){const q=grind(st);return `${BR[st.brewer].n} · ${st.dose} g : ${Math.round(q.k.w)} g (1:${ratioOf(st)}) · ${tempF(st)}°F`}
 
 function sel(id,items,key){const el=$(id);if(!el.options.length){el.innerHTML=items.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');el.onchange=()=>{S[key]=el.value;render()}}el.value=S[key]}
+function flash(t){const m=$('toast');m.textContent=t;m.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>m.classList.remove('on'),3500)}
+
 function header(){
- const st=state(),coffee=D.coffee.trim(),label=D.label.trim();
- $('bt').textContent=coffee||'New recipe';
- $('bs').textContent=coffee?(label||'Untitled recipe'):'Add a coffee name to save it';
+ const st=state(),coffee=D.coffee.trim(),label=D.label.trim(),cards=VIEW==='cards';
+ $('pill').hidden=cards;
+ const ph=P[pk(coffee)];
+ $('bth').hidden=cards||!ph;if(ph&&!cards)$('bth').src=ph.img;
+ if(cards){const n=new Set(R.map(r=>pk(r.coffee))).size;$('bt').textContent='Recipe cards';$('bs').textContent=R.length?R.length+' recipe'+(R.length>1?'s':'')+' · '+n+' coffee'+(n>1?'s':''):'Nothing saved yet';}
+ else{$('bt').textContent=coffee||'New recipe';$('bs').textContent=coffee?(label||'Untitled recipe'):'Add a coffee name to save it';}
  const p=$('pill');p.className='pill '+st;
  p.textContent={saved:'✓ Saved',edited:'Unsaved changes',draft:'Not saved',new:'New'}[st];
  $('hl').textContent=coffee?coffee+' · '+(label||'Untitled recipe'):'New recipe (not named yet)';
@@ -185,12 +218,19 @@ function header(){
  sv.textContent=has?(st==='saved'?'Saved ✓':'Save changes'):'Save recipe';
  sv.disabled=has&&st==='saved';sv.className='btn'+(sv.disabled?'':' p');
  sa.style.display=has?'':'none';
- sv.parentElement.firstElementChild.classList.toggle('one',!has);
+ sv.classList.toggle('one',!has);
+ const pi=$('pimg');pi.hidden=!ph;if(ph)pi.src=ph.img;
+ $('pbtn').textContent=ph?'Change bag photo':'Add bag photo';
+ const c=$('cnt');c.hidden=!R.length;c.textContent=R.length;
 }
-function flash(t){const m=$('msg');m.textContent=t;clearTimeout(msgT);msgT=setTimeout(()=>{m.textContent=''},3500)}
+function setView(v){VIEW=v;$('v-build').hidden=v!=='build';$('v-cards').hidden=v!=='cards';
+ $('tb-build').setAttribute('aria-current',v==='build'?'page':'false');$('tb-cards').setAttribute('aria-current',v==='cards'?'page':'false');
+ try{localStorage.setItem('brewv',v)}catch(e){}
+ $('toast').classList.remove('on');if(v==='cards')lib();header();window.scrollTo(0,0)}
+
 function doSave(asNew){
  let coffee=D.coffee.trim();if(!coffee){flash('Add a coffee name first.');$('coffee').focus();return}
- const same=R.filter(r=>r.coffee.toLowerCase()===coffee.toLowerCase());
+ const same=R.filter(r=>pk(r.coffee)===pk(coffee));
  if(same.length)coffee=same[0].coffee;
  const ex=(!asNew&&recNow())||null;
  let label=D.label.trim()||('Recipe '+(same.length+1));
@@ -199,36 +239,58 @@ function doSave(asNew){
  const data={coffee,label,s:clone(S),notes:D.notes.trim(),ts:Date.now()};
  if(ex)Object.assign(ex,data);else{const r=Object.assign({id:uid()},data);R.push(r);D.id=r.id}
  D.coffee=coffee;D.label=label;D.notes=data.notes;CMP={key:null,ids:[]};
- render();flash((ex?'Saved changes to ':'Saved new recipe ')+'“'+label+'”.');
+ render();flash((ex?'Saved changes to ':'Saved new recipe ')+'“'+label+'”. See it under Cards.');
 }
 const dirty=()=>{const s=state();return s==='edited'||s==='draft'};
 function openRec(id){const r=R.find(x=>x.id===id);if(!r)return;
  if(dirty()&&D.id!==id&&!confirm('You have unsaved changes. Open this recipe and discard them?'))return;
- S=Object.assign(DEF(),clone(r.s));D={coffee:r.coffee,label:r.label,notes:r.notes,id:r.id};render();window.scrollTo({top:0,behavior:'smooth'})}
+ S=Object.assign(DEF(),clone(r.s));D={coffee:r.coffee,label:r.label,notes:r.notes,id:r.id};setView('build');render()}
 function fresh(){if(dirty()&&!confirm('You have unsaved changes. Start over and discard them?'))return;S=DEF();D={coffee:'',label:'',notes:'',id:null};CMP={key:null,ids:[]};render();window.scrollTo({top:0,behavior:'smooth'})}
+
+function avgColor(cv){const s=document.createElement('canvas');s.width=s.height=16;const x=s.getContext('2d');x.drawImage(cv,0,0,16,16);const d=x.getImageData(0,0,16,16).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++}r/=n;g/=n;b/=n;
+ const lum=(a,b2,c)=>(.2126*a+.7152*b2+.0722*c)/255;let k=1;while(lum(r*k,g*k,b*k)>.3&&k>.2)k-=.05;
+ return `rgb(${Math.round(r*k)},${Math.round(g*k)},${Math.round(b*k)})`}
+function hueColor(name){let h=0;for(const ch of pk(name))h=(h*31+ch.charCodeAt(0))%360;return `hsl(${h} 30% 24%)`}
+function pickPhoto(coffee){
+ if(!pk(coffee)){flash('Add a coffee name first.');$('coffee').focus();return}
+ const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+ inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const M=1000,s=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   const img=c.toDataURL('image/jpeg',.72),col=avgColor(c);URL.revokeObjectURL(url);
+   const key=pk(coffee),old=P[key];P[key]={img,col};
+   if(!saveP()){if(old)P[key]=old;else delete P[key];flash('Not enough storage for that photo. Delete a photo or try a smaller one.')}
+   render()};
+  im.onerror=()=>{URL.revokeObjectURL(url);flash('Could not read that photo.')};im.src=url};
+ inp.click()}
 
 function cmpTable(a,b){
  const A=grind(a.s),B=grind(b.s);
  const rows=[['Brewer',BR[a.s.brewer].n,BR[b.s.brewer].n],['Roast',rname(ROAST,a.s.roast),rname(ROAST,b.s.roast)],['Process',rname(PROC,a.s.proc),rname(PROC,b.s.proc)],['Dose',a.s.dose+' g',b.s.dose+' g'],['Ratio','1 : '+ratioOf(a.s),'1 : '+ratioOf(b.s)],['Water',Math.round(A.k.w)+' g',Math.round(B.k.w)+' g'],['Temp',tempF(a.s)+'°F',tempF(b.s)+'°F'],['Grinder',A.g.n,B.g.n],['Grind',A.main+(A.clicks!=null?' ('+A.clicks+' clicks)':''),B.main+(B.clicks!=null?' ('+B.clicks+' clicks)':'')],['Minerals',a.s.tww?'Yes':'No',b.s.tww?'Yes':'No'],['Notes',a.notes||'—',b.notes||'—']];
  return `<table class="cmp"><thead><tr><th></th><th>${esc(a.label)}</th><th>${esc(b.label)}</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r[1]!==r[2]?'d':''}"><th>${r[0]}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>`}
+const ICON_CAM='<svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const ICON_DEL='<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>';
+function tile(r,cm){
+ const on=r.id===D.id,q=grind(r.s),ph=P[pk(r.coffee)],col=ph?ph.col:hueColor(r.coffee),short=q.g.n.replace('1Zpresso ','');
+ return `<article class="pass" data-id="${r.id}" style="--pc:${col}"><div class="ph${ph?'':' no'}"${ph?` style="background-image:url(${ph.img})"`:''}>${ph?'':'<span>No bag photo yet</span>'}</div>${on?`<div class="now">${state()==='edited'?'Open now, edited':'Open now'}</div>`:''}<div class="pbtn">${cm?`<input type="checkbox" data-act="pick" data-id="${r.id}" aria-label="Compare ${esc(r.label)}"${CMP.ids.includes(r.id)?' checked':''}>`:''}<button data-act="photo" data-coffee="${esc(r.coffee)}" aria-label="${ph?'Change':'Add'} bag photo for ${esc(r.coffee)}">${ICON_CAM}</button><button data-act="del" data-id="${r.id}" class="${PEND===r.id?'arm':''}" aria-label="Delete ${esc(r.label)}">${PEND===r.id?'Tap to delete':ICON_DEL}</button></div><div class="pb"><div class="pn">${esc(r.coffee)}</div><div class="pl">${esc(r.label)}</div><div class="ps"><div><span>Brewer</span><b>${esc(BR[r.s.brewer].n)}</b></div><div><span>Dose : water</span><b>${r.s.dose} : ${Math.round(q.k.w)} g</b></div><div><span>Temp</span><b>${tempF(r.s)}°F</b></div><div><span>Ratio</span><b>1 : ${ratioOf(r.s)}</b></div><div><span>${esc(short)}</span><b>${esc(q.main)}</b></div><div><span>Roast</span><b>${esc(rname(ROAST,r.s.roast))}</b></div></div>${r.notes?`<div class="pnote">${esc(r.notes)}</div>`:''}</div></article>`}
 function lib(){
  const el=$('lib');
  $('coffees').innerHTML=[...new Set(R.map(r=>r.coffee))].map(c=>`<option value="${esc(c)}"></option>`).join('');
- if(!R.length){el.innerHTML='<div class="empty">Nothing saved yet. Name your coffee and recipe above, then tap Save recipe.</div>';return}
- const groups={};R.forEach(r=>{(groups[r.coffee.toLowerCase()]=groups[r.coffee.toLowerCase()]||[]).push(r)});
+ if(!R.length){el.innerHTML='<div class="empty">No recipe cards yet. Name a coffee and recipe on the Build page and tap Save recipe. It shows up here as a card.</div>';return}
+ const groups={};R.forEach(r=>{(groups[pk(r.coffee)]=groups[pk(r.coffee)]||[]).push(r)});
  const keys=Object.keys(groups).sort((x,y)=>Math.max(...groups[y].map(r=>r.ts))-Math.max(...groups[x].map(r=>r.ts)));
  el.innerHTML=keys.map(k=>{const g=groups[k],cm=CMP.key===k;
-  const rows=g.map(r=>{const on=r.id===D.id,q=grind(r.s);
-   return `<div class="rr${on?' on':''}"><button class="open" data-act="open" data-id="${r.id}"><strong>${esc(r.label)}${on?'<em>'+(state()==='edited'?'Open now, edited':'Open now')+'</em>':''}</strong><span>${esc(summary(r.s))}</span><i>${esc(q.g.n)} · ${esc(q.main)}</i>${r.notes?`<span>${esc(r.notes)}</span>`:''}</button><div class="ra">${cm?`<input type="checkbox" data-act="pick" data-id="${r.id}" aria-label="Compare ${esc(r.label)}"${CMP.ids.includes(r.id)?' checked':''}>`:''}<button data-act="del" data-id="${r.id}" class="${PEND===r.id?'arm':''}">${PEND===r.id?'Tap to confirm':'Delete'}</button></div></div>`}).join('');
   let extra='';
-  if(cm){const [x,y]=CMP.ids.map(id=>R.find(r=>r.id===id));extra=(x&&y)?cmpTable(x,y):'<div class="cmphint">Tick two recipes to compare them side by side.</div>'}
-  return `<div class="grp"><div class="gh"><b>${esc(g[0].coffee)}</b><small>${g.length} recipe${g.length>1?'s':''}</small>${g.length>1?`<button data-act="cmp" data-key="${esc(k)}" aria-pressed="${cm}">${cm?'Done':'Compare'}</button>`:''}</div>${rows}${extra}</div>`}).join('')}
+  if(cm){const [x,y]=CMP.ids.map(id=>R.find(r=>r.id===id));extra=`<div class="grp">${(x&&y)?cmpTable(x,y):'<div class="cmphint">Tick two cards to compare them side by side.</div>'}</div>`}
+  return `<div class="cg"><b>${esc(g[0].coffee)}</b><small>${g.length} recipe${g.length>1?'s':''}</small>${g.length>1?`<button data-act="cmp" data-key="${esc(k)}" aria-pressed="${cm}">${cm?'Done':'Compare'}</button>`:''}</div>${g.map(r=>tile(r,cm)).join('')}${extra}`}).join('')}
 $('lib').addEventListener('click',e=>{
- const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act,id=b.dataset.id;
- if(act==='open')openRec(id);
- else if(act==='del'){if(PEND===id){R=R.filter(r=>r.id!==id);if(D.id===id)D.id=null;CMP.ids=CMP.ids.filter(x=>x!==id);PEND=null;render()}else{PEND=id;render();setTimeout(()=>{if(PEND===id){PEND=null;render()}},3500)}}
- else if(act==='cmp'){const k=b.dataset.key;if(CMP.key===k)CMP={key:null,ids:[]};else{const g=R.filter(r=>r.coffee.toLowerCase()===k);CMP={key:k,ids:g.length===2?g.map(r=>r.id):(D.id&&g.some(r=>r.id===D.id)?[D.id]:[])}}render()}
- else if(act==='pick'){const on=b.checked;CMP.ids=CMP.ids.filter(x=>x!==id);if(on){CMP.ids.push(id);if(CMP.ids.length>2)CMP.ids.shift()}render()}});
+ const b=e.target.closest('[data-act]');
+ if(b){const act=b.dataset.act,id=b.dataset.id;
+  if(act==='photo')pickPhoto(b.dataset.coffee);
+  else if(act==='del'){if(PEND===id){R=R.filter(r=>r.id!==id);if(D.id===id)D.id=null;CMP.ids=CMP.ids.filter(x=>x!==id);PEND=null;render()}else{PEND=id;render();setTimeout(()=>{if(PEND===id){PEND=null;render()}},3500)}}
+  else if(act==='cmp'){const k=b.dataset.key;if(CMP.key===k)CMP={key:null,ids:[]};else{const g=R.filter(r=>pk(r.coffee)===k);CMP={key:k,ids:g.length===2?g.map(r=>r.id):(D.id&&g.some(r=>r.id===D.id)?[D.id]:[])}}render()}
+  else if(act==='pick'){const on=b.checked;CMP.ids=CMP.ids.filter(x=>x!==id);if(on){CMP.ids.push(id);if(CMP.ids.length>2)CMP.ids.shift()}render()}
+  return}
+ const t=e.target.closest('.pass');if(t)openRec(t.dataset.id)});
 
 function render(){
  sel('roast',ROAST,'roast');sel('proc',PROC,'proc');
@@ -245,13 +307,14 @@ function render(){
  $('warn').textContent=(S.brewer==='aero'&&k.w>250)?`${Math.round(k.w)} g of water is more than an AeroPress holds comfortably. Keep it under about 250 g.`:'';
  $('wn').textContent=S.tww?'Coffee minerals: mix them into distilled water as directed on the packet, then heat that water.':'Using tap or filtered water? Aim for roughly 75 to 150 ppm hardness. Very hard or very soft water can mute or sharpen the cup.';
  const o=(S.off||{})[S.brewer]||0;$('fn').textContent=o?`Grind adjusted ${o>0?'coarser':'finer'} by ${Math.abs(Math.round(o*100))}% for this brewer.`:'Rate your first cup and the grind will adjust for next time.';
- header();lib();persist()}
+ header();if(VIEW==='cards')lib();persist()}
 $('m').onclick=()=>{S.dose=Math.max(5,S.dose-1);render()};$('p').onclick=()=>{S.dose=Math.min(60,S.dose+1);render()};
 $('tww').onchange=e=>{S.tww=e.target.checked;render()};
 document.querySelectorAll('.fb button').forEach(b=>b.onclick=()=>{const f=+b.dataset.f;S.off=S.off||{};S.off[S.brewer]=f===0?(S.off[S.brewer]||0):Math.max(-.3,Math.min(.3,(S.off[S.brewer]||0)+f*.05));render()});
 [['coffee','coffee'],['label','label'],['notes','notes']].forEach(([i,k])=>$(i).addEventListener('input',e=>{D[k]=e.target.value;header();persist()}));
 $('save').onclick=()=>doSave(false);$('saveas').onclick=()=>doSave(true);$('fresh').onclick=fresh;
-render();
-(function(){try{var c=document.createElement('canvas');c.width=c.height=180;var x=c.getContext('2d');x.fillStyle='#17211e';x.fillRect(0,0,180,180);x.setTransform(0.33,0,0,0.33,-28.8,-51.9);x.fillStyle='#eef2ef';x.beginPath();x.moveTo(150,200);x.lineTo(570,200);x.lineTo(400,450);x.lineTo(320,450);x.closePath();x.fill();x.fillRect(300,450,120,30);x.fillStyle='#ff6b5e';x.beginPath();x.ellipse(360,555,25,35,0,0,7);x.fill();x.beginPath();x.moveTo(230,610);x.lineTo(490,610);x.arcTo(510,610,510,630,20);x.lineTo(510,640);x.arcTo(510,660,490,660,20);x.lineTo(230,660);x.arcTo(210,660,210,640,20);x.lineTo(210,630);x.arcTo(210,610,230,610,20);x.closePath();x.fill();var u=c.toDataURL('image/png');['apple-touch-icon','icon'].forEach(function(r){var l=document.createElement('link');l.rel=r;l.href=u;document.head.appendChild(l)})}catch(e){}})();
+$('pbtn').onclick=()=>pickPhoto(D.coffee);
+$('tb-build').onclick=()=>setView('build');$('tb-cards').onclick=()=>setView('cards');
+render();setView(VIEW);
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__r){window.__r=1;location.reload()}})}
 </script></body></html>
